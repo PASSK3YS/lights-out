@@ -12,7 +12,7 @@
   --background-secondary: var(--c-off-black);
   --border-subtle: var(--c-dark-gray);
   --text-primary: var(--c-white);
-  --text-secondary: var(--c-mid-gray);
+  --text-secondary: var(--c-light-gray);
 
   --sn-stylekit-neutral-color: var(--text-secondary);
   --sn-stylekit-neutral-contrast-color: var(--c-true-black);
@@ -51,7 +51,7 @@
   --sn-stylekit-editor-background-color: var(--background-primary);
   --sn-stylekit-editor-foreground-color: var(--text-primary);
 
-  --sn-stylekit-paragraph-text-color: var(--text-secondary);
+  --sn-stylekit-paragraph-text-color: #D6D6D6;
 
   --sn-stylekit-input-placeholder-color: var(--text-secondary);
   --sn-stylekit-input-border-color: var(--border-subtle);
@@ -79,5 +79,35 @@
   --sn-stylekit-accessory-tint-color-5: var(--c-mid-gray);
   --sn-stylekit-accessory-tint-color-6: var(--c-mid-gray);
 
-  --navigation-item-selected-background-color: var(--sn-stylekit-background-color);
+  --navigation-item-selected-background-color: #1B1B1B;
+  --item-cell-selected-background-color: #1B1B1B;
+  --items-column-background-color: #0A0A0A;
+  --items-column-items-background-color: var(--items-column-background-color);
+}
+
+/* Selection stays visible when focus moves to another pane. */
+#navigation .tag.selected {
+  box-shadow: inset 2px 0 0 var(--c-light-gray);
+}
+
+#notes-scrollable .content-list-item.selected {
+  border-inline-start-color: var(--c-light-gray);
+}
+
+@media (hover: hover) {
+  #navigation .tag:hover:not(.selected, .is-drag-over, :active),
+  #notes-scrollable .content-list-item:hover:not(.selected, :active) {
+    background-color: #101010;
+  }
+}
+
+:is(#navigation, #items-column) :is(button, a[href], [role="button"], [role="menuitem"], #notes-scrollable):focus-visible,
+:is(#navigation, #items-column) input:focus-visible {
+  outline: 2px solid var(--c-light-gray);
+  outline-offset: -2px;
+}
+
+[data-popover]:not([data-mobile-popover]) > .overflow-y-auto {
+  background-color: #181818;
+  border-color: #383838;
 }
